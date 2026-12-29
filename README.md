@@ -8,7 +8,7 @@ Free VR mods for PC games, with one small program to install, update, launch and
 | **Steep** (Steam, Ubisoft Connect) | *Steep VR*: true 3D stereo, 6DOF, motion controls | Test version |
 
 ## Install
-1. Download `Solarskin_VR.exe` ([direct link](https://github.com/solarskin42/Solarskin-VR-Mods/raw/HEAD/downloads/installer-1.0/Solarskin_VR.exe)) and put it in a folder of your own, for example Documents.
+1. Download `Solarskin_VR.exe` ([direct link](https://github.com/solarskin42/Solarskin-VR-Mods/raw/HEAD/downloads/installer-1.01/Solarskin_VR.exe)) and put it in a folder of your own, for example Documents.
 2. Start it. It finds your games.
 3. **Never started the game on this PC?** Press **Play flat** first, go to the main menu, then quit: the game must run once without the mod.
 4. Press **Install mod**, connect your headset to the PC, then press **Play in VR**.
@@ -26,7 +26,7 @@ Updates: the program checks this page when it starts, and checks the mod before 
 | MudRunner map | Left menu button. With SteamVR or Steam Link: left stick pressed + B | |
 
 ## Good to know
-- The program is version 1.0. The mods are **test versions** (0.80, then 0.81, 0.82...) until players have confirmed that they work well: expect bugs. Press **Create diagnostic** and attach the zip to an [issue](https://github.com/solarskin42/Solarskin-VR-Mods/issues).
+- The mods are **test versions** (0.80, then 0.81, 0.82...) until players have confirmed that they work well: expect bugs. Press **Create diagnostic** and attach the zip to an [issue](https://github.com/solarskin42/Solarskin-VR-Mods/issues).
 - **Steep online**: the mod should also work online, but this is at your own risk. There is no guarantee that an account cannot be banned.
 - **"Windows protected your PC"** (SmartScreen, "Unknown publisher"): this shows because the program is new and not signed yet. It is not a virus alert. If you downloaded it from this page and want to run it: **More info**, then **Run anyway**. If Windows names a threat instead, do not run it and open an [issue](https://github.com/solarskin42/Solarskin-VR-Mods/issues). If Smart App Control is on, Windows blocks the program.
 - Requires Windows 10 (1903 or newer) or Windows 11, and a PC VR headset with OpenXR (Virtual Desktop, SteamVR, Meta Horizon Link, Pimax...). Tested on Windows 11 with a Quest 3 only.
