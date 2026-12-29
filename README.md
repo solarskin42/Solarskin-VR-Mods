@@ -22,7 +22,8 @@ Updates: the program checks this page when it starts, and checks the mod before 
 |---|---|---|
 | Recenter the view | Press both sticks briefly | |
 | VR menu | Hold both sticks for 1 second | Insert |
-| Game menu (Pause) | Left stick pressed + A. Without SteamVR, the left menu button also works | |
+| Game menu (Pause) | Left stick pressed + A. Steep without SteamVR: the left menu button also works | |
+| MudRunner map | Left menu button. With SteamVR or Steam Link: left stick pressed + B | |
 
 ## Good to know
 - The program is version 1.0. The mods are **test versions** (0.80, then 0.81, 0.82...) until players have confirmed that they work well: expect bugs. Press **Create diagnostic** and attach the zip to an [issue](https://github.com/solarskin42/Solarskin-VR-Mods/issues).
