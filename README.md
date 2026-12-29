@@ -31,7 +31,8 @@ Updates: the program checks this page when it starts, and checks the mod before 
 - **"Windows protected your PC"** (SmartScreen, "Unknown publisher"): this shows because the program is new and not signed yet. It is not a virus alert. If you downloaded it from this page and want to run it: **More info**, then **Run anyway**. If Windows names a threat instead, do not run it and open an [issue](https://github.com/solarskin42/Solarskin-VR-Mods/issues). If Smart App Control is on, Windows blocks the program.
 - Requires Windows 10 (1903 or newer) or Windows 11, and a PC VR headset with OpenXR (Virtual Desktop, SteamVR, Meta Horizon Link, Pimax...). Tested on Windows 11 with a Quest 3 only.
 - No game file is included. You need your own copy of each game. Not affiliated with the games' publishers.
-- The mods are free software (LGPL 2.1), except the NVIDIA and AMD libraries that come with Steep VR. Their source code is a zip next to each version, in [downloads](https://github.com/solarskin42/Solarskin-VR-Mods/tree/HEAD/downloads).
+- Free software (LGPL 2.1), except the NVIDIA and AMD libraries that come with Steep VR. Source code: the program in [installer-source](https://github.com/solarskin42/Solarskin-VR-Mods/tree/HEAD/installer-source), each mod as a zip next to its version in [downloads](https://github.com/solarskin42/Solarskin-VR-Mods/tree/HEAD/downloads).
+- To play, only download `Solarskin_VR.exe`. The green **Code** button also downloads every old version (about 300 MB).
 
 ## Support my work
 The mods are free. If you enjoy them, you can support my work on [Ko-fi](https://ko-fi.com/solarskin42).

@@ -1,0 +1,45 @@
+{
+  "id": "steep",
+  "nom": "Steep",
+  "titre": "STEEP",
+  "titre2": "VR",
+  "accent": [58, 111, 216],
+  "clair": [76, 141, 255],
+  "exe": "Steep.exe",
+  "steam": "460920",
+  "ubisoft": true,
+  "epic": true,
+  "exeConnus": [
+    "e8b14fe6f3b45975080f1b8e78249bf8fefbbd73ee4c182156c0b8a66452e8cb",
+    "37ebfab4284892f448b692cfa8a812479d1f35de6b66d1478da8f6f955d819e9"
+  ],
+  "signatures": true,
+  "reglages": "SteepVR.ini",
+  "lanceur": "Jouer-VR.ps1",
+  "cheminDuJeu": { "fichier": "SteepVR.ini", "section": "VR", "cle": "GameExe" },
+  "poses": [
+    { "nom": "hid.dll", "marque": "MonModVR-HidProxy-" },
+    { "nom": "version.dll", "marque": "MonModVR-VersionProxy-" },
+    { "nom": "nvngx_dlss.dll", "commeLePaquet": true },
+    { "nom": "SteepVR-load.txt" },
+    { "nom": "SteepVR-early.log" }
+  ],
+  "voisins": ["dxgi.dll", "d3d11.dll", "dinput8.dll"],
+  "fichiersDuJoueur": [],
+  "journaux": ["SteepVR-native.log", "SteepVR-native-precedent.log", "SteepVR-host.log", "SteepVR-OpenXR.log", "SteepVR-crash.log", "SteepVR-restore.log", "SteepVR.ini"],
+  "fabrication": {
+    "publier": true,
+    "source": "SteepVR-Mod\\MonModVR-jeu",
+    "modeleReglages": "SteepVR-Mod\\MonModVR\\SteepVR.ini",
+    "version": "SteepVR-Mod\\MonModVR\\LISEZMOI.md",
+    "ajouts": ["Installateur_VR\\notices\\steep.md=>README.md"],
+    "fichiers": [
+      "SteepVRNative.dll", "SteepVRDlss.dll", "SteepVRHost.exe", "SteepProbeLoader.exe", "hid.dll", "nvngx_dlss.dll",
+      "amd_fidelityfx_loader_dx12.dll", "amd_fidelityfx_upscaler_dx12.dll",
+      "Jouer-VR.ps1", "Start-SteepVR.ps1", "Prepare-SteepVR.ps1", "Restore-SteepSettings.ps1",
+      "Stop-SteepVR.cmd", "Stop-SteepVR.ps1", "Arreter-Steep.cmd", "SteepVR-signatures.txt",
+      "THIRD_PARTY.md", "LICENSE"
+    ],
+    "dossiers": ["licenses"]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "mudrunner",
+  "nom": "MudRunner",
+  "titre": "MudRunner",
+  "titre2": "True VR",
+  "accent": [204, 72, 18],
+  "clair": [243, 122, 36],
+  "exe": "MudRunner.exe",
+  "steam": "675010",
+  "ubisoft": false,
+  "epic": true,
+  "exeConnus": ["bce867637e03fb6481df044e9b618662117b32399fb7daf7a4bd775a2dcafc11"],
+  "signatures": true,
+  "reglages": "MudRunnerVR.ini",
+  "lanceur": "Jouer-VR.ps1",
+  "codeDeSortie": true,
+  "epicAdresse": "6bff1c13a8884b518bd44acaf691ddba%3A7e2fdc8f3002433188ceb46da10017cf%3ABulbul",
+  "cheminDuJeu": { "fichier": "jeu.txt" },
+  "poses": [
+    { "nom": "d3d9.dll", "marque": "MudRunner VR", "bloque": true }
+  ],
+  "voisins": ["dxgi.dll", "d3d11.dll", "dinput8.dll"],
+  "fichiersDuJoueur": ["%LOCALAPPDATA%\\MudRunnerVR\\lancement.ini"],
+  "journaux": ["MudRunnerVR.log", "MudRunnerVR-precedent.log", "lanceur.log", "MudRunnerVR.ini"],
+  "fabrication": {
+    "publier": true,
+    "source": "MudrunnerVR-Mod\\MudRunnerVR-jeu",
+    "modeleReglages": "MudrunnerVR-Mod\\MudRunnerVR\\MudRunnerVR.ini",
+    "version": "MudrunnerVR-Mod\\MudRunnerVR\\lanceur\\LISEZMOI.md",
+    "ajouts": [
+      "Installateur_VR\\notices\\mudrunner.md=>README.md",
+      "MudrunnerVR-Mod\\MudRunnerVR\\LICENSE=>LICENSE",
+      "MudrunnerVR-Mod\\MudRunnerVR\\THIRD_PARTY.md=>THIRD_PARTY.md",
+      "MudrunnerVR-Mod\\MudRunnerVR\\licenses\\Snowrunner-VR.txt=>licenses\\Snowrunner-VR.txt",
+      "SteepVR-Mod\\MonModVR\\licenses\\OpenXR-SDK.txt=>licenses\\OpenXR-SDK.txt",
+      "SteepVR-Mod\\MonModVR\\licenses\\OpenXR-SDK-COPYING.adoc=>licenses\\OpenXR-SDK-COPYING.adoc",
+      "SteepVR-Mod\\MonModVR\\licenses\\MinHook.txt=>licenses\\MinHook.txt",
+      "Installateur_VR\\notices\\AMD-FidelityFX-CAS.txt=>licenses\\AMD-FidelityFX-CAS.txt"
+    ],
+    "fichiers": ["d3d9.dll", "Jouer-VR.ps1"],
+    "dossiers": []
+  }
+}
