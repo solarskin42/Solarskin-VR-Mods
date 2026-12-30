@@ -1,6 +1,6 @@
 # Solarskin VR Mods: source code of the program
 
-Source code of `Solarskin_VR.exe` 1.01, the program that installs, updates, launches and removes the mods.
+Source code of `Solarskin_VR.exe` 1.03, the program that installs, updates, launches and removes the mods.
 License: LGPL 2.1 (see `LICENSE`). Comments are in French.
 
 ## Build it yourself

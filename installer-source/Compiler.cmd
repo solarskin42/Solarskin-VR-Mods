@@ -5,7 +5,9 @@ setlocal
 cd /d "%~dp0"
 if not exist build mkdir build
 if not exist pret mkdir pret
-del /q pret\*.exe 2>nul
+del /q pret\*.exe build\ancien-*.exe 2>nul
+rem Lanceur ouvert pendant la compilation : Windows refuse de l'effacer, mais accepte de le deplacer.
+if exist pret\Solarskin_VR.exe move /y pret\Solarskin_VR.exe build\ancien-%RANDOM%.exe >nul
 call :tout > build\compilation.log 2>&1
 echo code %errorlevel% >> build\compilation.log
 exit /b

@@ -25,12 +25,13 @@ Started with **Play flat**, or from Steam or Ubisoft Connect as usual, Steep sta
 | Key | Action |
 |---|---|
 | Insert, or L3 + R3 held 1 s | Open / close the VR menu |
-| L3 + R3, short press | Recenter the view and your hands (hold the controllers in front of you, wrists straight) |
-| Home | Full VR / Cinema Mode |
+| L3 + R3, short press, or Home | Recenter the view and your hands (hold the controllers in front of you, wrists straight) |
 | End, or X (short press, Full VR) | 1st / 3rd person |
-| F8 | Capture both eyes |
 
 VR menu: aim with a controller, trigger = click, grip = move the menu. Tabs: VIEW, COMFORT, MOTION, GRAPHICS.
+With an Xbox gamepad (or the controllers' sticks): D-pad or left stick to choose and change, A to confirm, B to close, LB / RB to change tab. Keyboard: arrows, Enter, Esc, Page Up / Page Down.
+- **COMFORT > Left-Handed**: sticks, triggers, grips and A-X, B-Y exchanged (with Motion Controls, each hand keeps its own grip).
+- **GRAPHICS > Half Rate**: one game image for two headset images. Off, On (only when the PC cannot keep up) or Forced (always).
 
 ## VR controllers
 They replace an Xbox gamepad (a real one still works): sticks, A / B / X / Y and triggers are the same, grips = LB / RB,
@@ -44,7 +45,14 @@ left menu button = Start (short) or Back (held 0.6 s), left stick pressed and pu
 - **Wingsuit, Rocket Wing**: *Superman* (fists forward, hold both grips, tilt to steer) or *Controller* (arms out, one hand higher than the other).
 - **Take-off** always uses the left stick pushed forward. **L3 + grip** = LB / RB at once, in every sport.
 
+## Frame generation with OFXR Bridge (optional, being tested)
+1. Turn OFXR Bridge on **before** starting the game, then press **Play in VR**.
+2. In its desktop **Settings**, turn frame generation on: it is off by default for a new game, and then nothing changes in the headset. Its F10 menu does not open in Steep: use the desktop Settings. OFXR cannot read the DLSS data of this mod yet: choose Optical Flow.
+3. Leave **Half Rate** on Off: OFXR sets the pace itself.
+4. Known limits with frame generation on: the game's start menu and the mod's VR menu run slower.
+
 ## Troubleshooting
+- **Headset lost during play** (cable, sleep, SteamVR closed): VR comes back by itself. If you closed VR in the headset's own menu, press Home, or L3 + R3 briefly on a real gamepad.
 - **Steep is frozen**: run `Arreter-Steep.cmd` in the mod folder, then start again.
 - **Same graphics card message** (laptops): Windows Settings > System > Display > Graphics, add `steep.exe`, choose High performance.
 - **Black screen or very low performance**: turn off OpenXR Toolkit and overlays (Afterburner, RivaTuner, ReShade, Discord...), update the graphics driver, keep only one VR mod for Steep.

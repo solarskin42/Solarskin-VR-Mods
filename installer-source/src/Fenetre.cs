@@ -82,7 +82,7 @@ namespace ModsVR
 
     class CarteJeu : Panel
     {
-        public readonly Jeu Jeu; public Trouve Ou; public List<Paquet> Paquets = new List<Paquet>(); public Etat Etat; public int Progres = -1; bool? connue; bool occupe; string versionDe = "";
+        public readonly Jeu Jeu; public Trouve Ou; public List<Paquet> Paquets = new List<Paquet>(); public Etat Etat; public int Progres = -1; bool? connue; bool occupe, derniereVr; string derniere = ""; string versionDe = "";
         readonly BoutonVr principal = new BoutonVr(), second = new BoutonVr(), avant = new BoutonVr(), retirer = new BoutonVr(), aide = new BoutonVr(), choisir = new BoutonVr(), plat = new BoutonVr(), beta = new BoutonVr(); public Publie Publiee; bool betaPossible; string dite = "";
         readonly Fenetre fenetre; readonly ToolTip bulle = new ToolTip();
 
@@ -113,6 +113,7 @@ namespace ModsVR
                 if (Etat.Exe != "" && File.Exists(Etat.Exe)) Ou = new Trouve { Exe = Outils.VraiChemin(Etat.Exe), Boutique = Etat.Boutique };
                 else { List<Trouve> l = Boutiques.Chercher(Jeu); Ou = l.Count == 1 ? l[0] : l.Count > 1 && Ou != null ? Ou : l.FirstOrDefault(); if (l.Count > 1) Outils.Dire(string.Format("{0}: {1} installs found. Use \"Change\" to pick another one.", Jeu.Nom, l.Count)); }
             }
+            derniere = Machine.DernierePartie(Jeu, Etat, out derniereVr);
             if (Ou != null && versionDe != Ou.Exe) { connue = Jeu.Connus.Count == 0 ? (bool?)null : Jeu.Connus.Contains(Outils.Empreinte(Ou.Exe)); versionDe = Ou.Exe; }
         }
         public void Occuper(bool oui) { occupe = oui; if (!oui) Progres = -1; Montrer(); }
@@ -127,7 +128,7 @@ namespace ModsVR
             bool retour = Installe && Etat.Precedente != ""; avant.Text = retour ? "Back to " + Etat.Precedente : "Previous version"; avant.Enabled = !occupe && retour;
             retirer.Text = "Uninstall"; retirer.Enabled = !occupe && Installe; aide.Text = "Read me"; aide.Enabled = Installe || neuf != "";
             choisir.Text = Ou == null ? "Browse…" : "Change…"; choisir.Enabled = !occupe;
-            bulle.SetToolTip(plat, "The normal game, on the monitor, without the mod"); bulle.SetToolTip(this, Ou == null ? "" : Ou.Exe); Invalidate();
+            bulle.SetToolTip(plat, "The normal game, on the monitor, without the mod"); bulle.SetToolTip(this, (Ou == null ? "" : Ou.Exe) + (derniere == "" ? "" : "\nLast game: " + derniere)); Invalidate();
         }
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -141,6 +142,7 @@ namespace ModsVR
                 if (Ou != null && connue.HasValue) TextRenderer.DrawText(g, connue.Value ? "known version" : Jeu.Signatures ? "unknown version: the mod will adapt if it can" : "unknown version", p, new Rectangle(100, 122, 346, 20), connue.Value ? Style.Bon : Style.Alerte, TextFormatFlags.Left);
                 string neuf = Neuve;
                 Ligne(g, n, 146, "Mod", Etat == null ? "" : Installe ? Etat.Version + " installed" + (MiseAJour && neuf != Etat.Version ? "  ·  new version " + neuf : "") : "not installed", Installe ? Style.Bon : Style.Second, 346);
+                if (Progres < 0 && Installe && derniere != "") { TextRenderer.DrawText(g, "Last game", p, new Point(20, 166), Style.Second); TextRenderer.DrawText(g, derniere, p, new Rectangle(100, 166, 350, 18), derniereVr ? Style.Bon : Style.Alerte, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix); }
             }
             if (Progres >= 0) { using (var r = new SolidBrush(Style.Gris)) g.FillRectangle(r, 24, 174, 422, 5); using (var r = new SolidBrush(Jeu.Clair)) g.FillRectangle(r, 24, 174, 422 * Progres / 100, 5); }
         }
@@ -195,7 +197,7 @@ namespace ModsVR
                 TextRenderer.DrawText(e.Graphics, runtime == "" ? "none" : runtime, n, new Point(l, 0), runtime == "" ? Style.Alerte : Style.Bon);
                 // Touches communes aux deux mods, avec tous les casques (le bouton menu, lui, change selon le jeu et le runtime).
                 int large = etat.Width / 3;
-                string[] quoi = { "Recenter the view", "VR menu", "Game menu" }, comment = { "Press both sticks briefly", "Hold both sticks 1 second, or Insert", "Left stick pressed + A" };
+                string[] quoi = { "Recenter the view", "VR menu", "Game menu" }, comment = { "Press both sticks briefly, or Home", "Hold both sticks 1 second, or Insert", "Left stick pressed + A" };
                 using (Font p = Style.Police(13, FontStyle.Regular)) for (int i = 0; i < 3; ++i) { TextRenderer.DrawText(e.Graphics, quoi[i], p, new Rectangle(i * large, 36, large - 8, 18), Style.Second, TextFormatFlags.Left | TextFormatFlags.EndEllipsis); TextRenderer.DrawText(e.Graphics, comment[i], n, new Rectangle(i * large, 53, large - 8, 22), Style.Texte, TextFormatFlags.Left | TextFormatFlags.EndEllipsis); }
                 int y = 82; foreach (string a in alertes.Take(2)) { TextRenderer.DrawText(e.Graphics, a, n, new Rectangle(0, y, etat.Width, 20), Style.Alerte, TextFormatFlags.EndEllipsis); y += 20; }
             }
@@ -233,7 +235,7 @@ namespace ModsVR
                 BeginInvoke(new Action(() => { runtime = r; alertes = a; etat.Invalidate(); nouveau = n; programme.Visible = n != null; if (n != null) programme.Text = "Update Solarskin VR Mods to " + n.Version; })); }, null, delegate { if (nouveau != null && !proposee) { proposee = true; if (Preferences.Mode == "auto" || Demander("Solarskin VR Mods " + nouveau.Version + " is available (you have " + Outils.Version + ").", nouveau, "Update now? Solarskin VR Mods will restart.", MessageBoxButtons.YesNo) == DialogResult.Yes) MettreAJourProgramme(); } }); }
         void Voisins()
         {
-            List<string> l = Machine.Couches(); if (l.Count > 0) Outils.Dire(string.Join(", ", l) + " is active for OpenXR games. If a mod shows a black screen or runs badly, turn it off first.");
+            List<string> l = Machine.Couches(); if (l.Count > 0) Outils.Dire(string.Join(", ", l) + " is installed for all OpenXR games. If a mod shows a black screen or runs badly, turn it off first.");
             foreach (CarteJeu c in cartes) if (c.Ou != null) { string n = string.Join(", ", c.Jeu.Voisins.Where(x => File.Exists(Path.Combine(c.Ou.Dossier, x)))); if (n != "") Outils.Dire(string.Format("{0}: {1} is in the game folder. Another mod (ReShade, another VR mod...) may conflict.", c.Jeu.Nom, n)); }
         }
         DialogResult Demander(string titre, Publie p, string question, MessageBoxButtons boutons)

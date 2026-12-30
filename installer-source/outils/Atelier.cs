@@ -28,7 +28,7 @@ namespace ModsVR
                 if (a[0] == "remplacement") return Remplacement(a[1]);
                 if (a[0] == "detection") return Detection(a[1]);
                 if (a[0] == "image") return Image(a[1], a[2]);
-                if (a[0] == "plat") return Plat(a[1]); if (a[0] == "partie") return UnePartie(a[1], a[2], a[3]);
+                if (a[0] == "plat") return Plat(a[1]); if (a[0] == "partie") return UnePartie(a[1], a[2], a[3], a.Length > 4 ? a[4] : "", a.Length > 5 ? int.Parse(a[5]) : 20);
             }
             catch (Exception e) { Console.WriteLine("ECHEC : " + e); return 1; }
             return 2;
@@ -184,6 +184,13 @@ namespace ModsVR
             serveur.Stop(); var w2 = Stopwatch.StartNew(); Voir("sans Internet : la liste connue reste, sans attendre", !MisesAJour.Interroger(0, 3000) && w2.ElapsedMilliseconds < 8000 && MisesAJour.Mod("steep") != null);
             Preferences.Mode = "auto"; Preferences.Betas.Add("steep"); Preferences.Garder(); Preferences.Mode = "ask"; Preferences.Betas.Clear(); Preferences.Lire(); Voir("preferences gardees", Preferences.Mode == "auto" && Preferences.Betas.Contains("steep")); Preferences.Mode = "ask"; Preferences.Betas.Clear();
 
+            Console.WriteLine("Derniere partie");
+            Installation.Installer(s, p15, ouS, rien); string dl = Installation.Dossier(s, "0.15"); bool enVr; Voir("jamais joue : rien", Machine.DernierePartie(s, new Etat(s), out enVr) == "");
+            Ecrit(Path.Combine(dl, "SteepVR-host.log"), "a\nRESULT: VR started | Quest 3 | VDXR | 10x10\nb\n"); Voir("VR reussie", Machine.DernierePartie(s, new Etat(s), out enVr).StartsWith("VR started (Quest 3)") && enVr);
+            File.SetLastWriteTime(Path.Combine(dl, "SteepVR-host.log"), DateTime.Now.AddMinutes(-5)); Machine.NoterEchec(s, "No headset.\r\nConnect it."); Voir("restee a plat : la cause", Machine.DernierePartie(s, new Etat(s), out enVr).StartsWith("not in VR: No headset. Connect it.") && !enVr);
+            Ecrit(Path.Combine(dl, "SteepVR-host.log"), "RESULT: on the screen | refused\n"); File.SetLastWriteTime(Path.Combine(dl, "SteepVR-host.log"), DateTime.Now.AddMinutes(5)); Voir("la plus recente gagne", Machine.DernierePartie(s, new Etat(s), out enVr).StartsWith("not in VR: refused")); Installation.Desinstaller(s);
+            Voir("desinstallation : note retiree", !Directory.Exists(Path.Combine(Outils.Racine, "steep")));
+
             Console.WriteLine("Diagnostic");
             Installation.Installer(s, p15, ouS, rien); string moi = "C:\\Users\\" + Environment.UserName + "\\x " + Environment.UserName + " " + Environment.MachineName; Ecrit(Path.Combine(Installation.Dossier(s, "0.15"), "SteepVR-native.log"), moi); string z = Machine.Diagnostic(jeux, t);
             using (var a = System.IO.Compression.ZipFile.OpenRead(z)) { string tout = string.Join("\n", a.Entries.Select(x => { using (var r = new StreamReader(x.Open(), Outils.Octets)) return r.ReadToEnd(); })); Voir("rapport et journaux", a.Entries.Count >= 3); foreach (Match q in Regex.Matches(tout, "(?i).{0,40}(users.{1,3}" + Regex.Escape(Environment.UserName) + "|\\b" + Regex.Escape(Environment.MachineName) + "\\b).{0,20}")) Console.WriteLine("    " + q.Value); Voir("sans nom d'utilisateur ni de PC", !Regex.IsMatch(tout, "(?i)users\\\\" + Regex.Escape(Environment.UserName)) && (Environment.MachineName.Length < 3 || !Regex.IsMatch(tout, "(?i)\\b" + Regex.Escape(Environment.MachineName) + "\\b"))); }
@@ -228,13 +235,23 @@ namespace ModsVR
             return lance ? 0 : 1;
         }
         // Vraie partie au simulateur : installe, lance, laisse tourner, ferme le jeu, desinstalle.
-        static int UnePartie(string sortie, string id, string simulateur)
+        // Reglages d'essai : "Cle=Valeur" avant le lancement, "@20 Cle=Valeur" 20 secondes apres, "essai.txt=wait 5000|lose" : commandes de MudRunner.
+        static void Regler(Jeu j, string dossier, string r)
+        {
+            int k = r.IndexOf('='); string cle = r.Substring(0, k), v = r.Substring(k + 1); if (cle == "essai.txt") { File.WriteAllText(Path.Combine(dossier, cle), v.Replace("|", "\r\n")); return; }
+            string f = Path.Combine(dossier, j.Reglages), x = File.ReadAllText(f, Outils.Octets), motif = "(?m)^" + Regex.Escape(cle) + "=[^\r\n]*"; Console.WriteLine("reglage " + r);
+            File.WriteAllText(f, Regex.IsMatch(x, motif) ? Regex.Replace(x, motif, cle + "=" + v) : new Regex(@"(?m)^\[[^\]]+\]").Replace(x, m => m.Value + "\r\n" + cle + "=" + v, 1), Outils.Octets);
+        }
+        static int UnePartie(string sortie, string id, string simulateur, string reglages, int duree)
         {
             Outils.Racine = Path.Combine(Path.GetTempPath(), "Mods_VR_essai"); Jeu j = Jeu.Tous(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "integres")).First(x => x.Id == id); Trouve ou = Boutiques.Chercher(j).First(); string dossierJeu = ou.Dossier;
             if (new Etat(j).Version != "") { Console.WriteLine("Reste d'un essai precedent : retire."); Fermer(j); Installation.Desinstaller(j); }
             string avant = PhotoPoses(j, dossierJeu); Installation.Installer(j, Paquet.Disponibles(Path.Combine(sortie, "packages"), j)[0], ou, delegate { });
-            int code = 0; try { Environment.SetEnvironmentVariable("XR_RUNTIME_JSON", simulateur); Partie.Jouer(j); Console.WriteLine("LANCEMENT REUSSI"); Thread.Sleep(20000); } catch (Exception e) { Console.WriteLine("LANCEMENT RATE : " + e.Message); code = 1; }
+            int code = 0; try { Environment.SetEnvironmentVariable("XR_RUNTIME_JSON", simulateur); foreach (string r in reglages.Split(';')) if (r != "" && r[0] != '@') Regler(j, Installation.Dossier(j, new Etat(j).Version), r);
+                Partie.Jouer(j); Console.WriteLine("LANCEMENT REUSSI"); for (int s = 0; s < duree && j.Ouvert; ++s) { foreach (string r in reglages.Split(';')) if (r.StartsWith("@" + s + " ")) Regler(j, Installation.Dossier(j, new Etat(j).Version), r.Substring(r.IndexOf(' ') + 1)); Thread.Sleep(1000); }
+                if (!j.Ouvert) { Console.WriteLine("LE JEU S'EST FERME TOUT SEUL"); code = 1; } bool enVr; Console.WriteLine("Derniere partie : " + Machine.DernierePartie(j, new Etat(j), out enVr)); } catch (Exception e) { Console.WriteLine("LANCEMENT RATE : " + e.Message); code = 1; Thread.Sleep(15000); Console.WriteLine(j.Ouvert ? "Le jeu tourne toujours." : "LE JEU S'EST FERME TOUT SEUL"); }
             foreach (string n in j.Journaux) { string x = Path.Combine(Installation.Dossier(j, new Etat(j).Version), n); if (File.Exists(x)) File.Copy(x, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "essai-" + id + "-" + n), true); }
+            foreach (string c in new[] { "captures", "SteepVR-captures" }) { string x = Path.Combine(Installation.Dossier(j, new Etat(j).Version), c), la = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "captures-" + id); if (Directory.Exists(x)) { Directory.CreateDirectory(la); foreach (string b in Directory.GetFiles(x)) File.Copy(b, Path.Combine(la, Path.GetFileName(b)), true); } }
             Fermer(j);                    // le mod remet les reglages du jeu
             Installation.Desinstaller(j); Console.WriteLine("Fichiers du mod avant : " + avant + "\r\nFichiers du mod apres : " + PhotoPoses(j, dossierJeu)); return code;
         }

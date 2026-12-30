@@ -55,7 +55,14 @@ namespace ModsVR
             return r;
         }
 
-        // Programmes qui se glissent entre le jeu et le casque, et genent souvent les mods VR.
+        // Programmes qui se glissent entre le jeu et le casque (couches OpenXR allumees) : certains genent les mods VR.
+        static string NomDeCouche(string json)
+        {
+            string p = Path.GetFileName(Path.GetDirectoryName(json)) + "\\" + Path.GetFileName(json); p = p.ToLowerInvariant();
+            foreach (var x in new[] { "xrframebridge|OFXR Bridge", "ofxr|OFXR Bridge", "toolkit|OpenXR Toolkit", "reshade|ReShade", "obs|OBS" }) if (p.Contains(x.Split('|')[0])) return x.Split('|')[1];
+            try { string n = Outils.Champ(Outils.Objet(Outils.LireJson(json), "api_layer"), "name"); if (n != "") return n.StartsWith("XR_APILAYER_") ? n.Substring(12) : n; } catch (Exception) { }
+            return Path.GetFileNameWithoutExtension(json);
+        }
         public static List<string> Couches()
         {
             var r = new List<string>(); const string c = @"SOFTWARE\Khronos\OpenXR\1\ApiLayers\Implicit";
@@ -65,12 +72,31 @@ namespace ModsVR
                     using (RegistryKey b = RegistryKey.OpenBaseKey(h, RegistryView.Registry64)) using (RegistryKey k = b.OpenSubKey(c))
                         if (k != null) foreach (string n in k.GetValueNames())
                             {
-                                if (Convert.ToString(k.GetValue(n)) != "0" || !File.Exists(n)) continue; string p = n.ToLowerInvariant();
-                                if (p.Contains("toolkit")) r.Add("OpenXR Toolkit"); else if (p.Contains("reshade")) r.Add("ReShade"); else if (p.Contains("obs")) r.Add("OBS");
+                                if (Convert.ToString(k.GetValue(n)) == "0" && File.Exists(n)) r.Add(NomDeCouche(n));
                             }
                 }
                 catch (Exception) { }
             return r.Distinct().ToList();
+        }
+
+        // La derniere partie : la ligne RESULT des journaux du mod, ou la raison donnee par son lanceur s'il s'est arrete avant le jeu.
+        static string FichierEchec(Jeu j) { return Path.Combine(Outils.Racine, j.Id, "last-failure.txt"); }
+        public static void NoterEchec(Jeu j, string raison) { try { if (Directory.Exists(Path.GetDirectoryName(FichierEchec(j)))) File.WriteAllText(FichierEchec(j), raison); } catch (Exception) { } }
+        public static string DernierePartie(Jeu j, Etat e, out bool vr)
+        {
+            vr = false; string dit = ""; DateTime quand = DateTime.MinValue; if (e == null || e.Version == "") return "";
+            foreach (string n in j.Journaux.Where(x => x.EndsWith(".log")))
+                try
+                {
+                    string f = Path.Combine(Installation.Dossier(j, e.Version), n); if (!File.Exists(f) || File.GetLastWriteTime(f) <= quand) continue; string t;
+                    using (var s = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) using (var l = new StreamReader(s, Outils.Octets)) t = l.ReadToEnd();
+                    Match m = Regex.Match(t, @"RESULT: ([^|\r\n]+)\| ([^\r\n]*)"); if (!m.Success) continue;
+                    quand = File.GetLastWriteTime(f); vr = m.Groups[1].Value.StartsWith("VR"); dit = vr ? m.Groups[2].Value.Split('|')[0].Trim() : m.Groups[2].Value.Trim();
+                }
+                catch (Exception) { }
+            string echec = FichierEchec(j); if (File.Exists(echec) && File.GetLastWriteTime(echec) > quand) { quand = File.GetLastWriteTime(echec); vr = false; try { dit = File.ReadAllText(echec).Trim(); } catch (Exception) { } }
+            if (quand == DateTime.MinValue) return "";
+            return (vr ? "VR started (" + dit + ")" : "not in VR: " + dit.Replace("\r", "").Replace("\n", " ")) + "  \u00b7  " + quand.ToString("MMM d, HH:mm", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         // Rassemble les journaux dans un fichier zip, sans nom d'utilisateur ni nom de PC.
@@ -85,6 +111,7 @@ namespace ModsVR
                 foreach (Jeu j in jeux)
                 {
                     var e = new Etat(j); t.AppendLine().AppendLine(j.Nom + ": mod " + (e.Version == "" ? "-" : e.Version) + (e.Precedente == "" ? "" : "  (" + e.Precedente + ")"));
+                    bool vr; string dernier = DernierePartie(j, e, out vr); if (dernier != "") t.AppendLine("  Last game: " + dernier);
                     if (e.Exe != "" && File.Exists(e.Exe)) t.AppendLine("  " + e.Boutique + "  " + e.Exe).AppendLine("  sha256 " + Outils.Empreinte(e.Exe) + (j.Connus.Contains(Outils.Empreinte(e.Exe)) ? "  known" : "  UNKNOWN"));
                     if (e.Exe != "" && Directory.Exists(Path.GetDirectoryName(e.Exe))) foreach (FichierDuJeu f in j.Poses) if (File.Exists(Path.Combine(Path.GetDirectoryName(e.Exe), f.Nom))) t.AppendLine("  " + f.Nom + (f.Marque == "" ? "" : Outils.Contient(Path.Combine(Path.GetDirectoryName(e.Exe), f.Nom), f.Marque) ? "  (mod)" : "  (OTHER MOD)"));
                     if (e.Version != "") foreach (string f in j.Journaux) Ajouter(a, j.Id + "/" + f, Path.Combine(Installation.Dossier(j, e.Version), f));
@@ -135,7 +162,7 @@ namespace ModsVR
                 p.Start(); p.BeginOutputReadLine(); p.BeginErrorReadLine();
                 while (!p.WaitForExit(500)) { }                                          // sans attendre la fin des sorties : le compagnon du mod peut les garder ouvertes pendant toute la partie
                 System.Threading.Thread.Sleep(400);
-                if (p.ExitCode != 0) { string dit; lock (dernieres) dit = string.Join("\r\n", dernieres.Skip(Math.Max(0, dernieres.Count - 3))); throw new Souci(dit == "" ? "The launch failed. Create a diagnostic file." : dit); }
+                if (p.ExitCode != 0) { string dit; lock (dernieres) dit = string.Join("\r\n", dernieres.Skip(Math.Max(0, dernieres.Count - 3))); if (dit == "") dit = "The launch failed. Create a diagnostic file."; Machine.NoterEchec(jeu, dit); throw new Souci(dit); }
             }
         }
     }
