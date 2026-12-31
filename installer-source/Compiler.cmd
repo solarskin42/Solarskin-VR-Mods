@@ -38,6 +38,9 @@ copy /y "%~dp0..\SteepVR-Mod\MonModVR\dist\steep-source-*.zip" pret\publication\
 rem Sources de MudRunner (LGPL) : pareil
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\MudrunnerVR-Mod\MudRunnerVR\package.ps1" || exit /b 10
 copy /y "%~dp0..\MudrunnerVR-Mod\MudRunnerVR\dist\mudrunner-source-*.zip" pret\publication\ >nul || exit /b 10
+rem Sources de Sonic (LGPL) : pareil
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\SonicVR-Mod\SonicVR\package.ps1" || exit /b 11
+copy /y "%~dp0..\SonicVR-Mod\SonicVR\dist\sonic-source-*.zip" pret\publication\ >nul || exit /b 11
 build\Atelier.exe remplacement "%~dp0pret" || exit /b 8
 build\Atelier.exe detection "%~dp0pret" || exit /b 7
 build\Atelier.exe image "%~dp0pret" "%~dp0build\fenetre.png"

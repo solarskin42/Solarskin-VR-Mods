@@ -9,7 +9,7 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyCompany("Solarskin")]
 [assembly: System.Reflection.AssemblyDescription("Installs, updates, launches and removes free VR mods. https://github.com/solarskin42/Solarskin-VR-Mods")]
 [assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 Solarskin")]
-[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.4.0.0")]
 
 namespace ModsVR
 {

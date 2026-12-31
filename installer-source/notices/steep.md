@@ -31,6 +31,7 @@ Started with **Play flat**, or from Steam or Ubisoft Connect as usual, Steep sta
 VR menu: aim with a controller, trigger = click, grip = move the menu. Tabs: VIEW, COMFORT, MOTION, GRAPHICS.
 With an Xbox gamepad (or the controllers' sticks): D-pad or left stick to choose and change, A to confirm, B to close, LB / RB to change tab. Keyboard: arrows, Enter, Esc, Page Up / Page Down.
 - **COMFORT > Left-Handed**: sticks, triggers, grips and A-X, B-Y exchanged (with Motion Controls, each hand keeps its own grip).
+- **GRAPHICS > Tone**: ready-made looks (Game, Vivid, Realistic, Cinema, Sepia) and User, which keeps your own values.
 - **GRAPHICS > Half Rate**: one game image for two headset images. Off, On (only when the PC cannot keep up) or Forced (always).
 
 ## VR controllers

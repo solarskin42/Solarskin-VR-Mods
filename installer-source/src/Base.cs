@@ -15,7 +15,7 @@ namespace ModsVR
 
     static class Outils
     {
-        public const string Version = "1.03";
+        public const string Version = "1.04";
         public static string DossierProgramme = AppDomain.CurrentDomain.BaseDirectory;
         public static string Racine = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Mods_VR");
         public static readonly Encoding Octets = Encoding.GetEncoding(28591);             // un octet = un caractere : un .ini est rendu a l'identique

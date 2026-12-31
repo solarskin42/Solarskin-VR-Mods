@@ -159,7 +159,7 @@ namespace ModsVR
 
         public Fenetre(List<Jeu> jeux, string paquets)
         {
-            DossierPaquets = paquets; int colonnes = Math.Max(2, Math.Min(3, jeux.Count)), rangees = Math.Max(1, (jeux.Count + colonnes - 1) / colonnes);
+            DossierPaquets = paquets; int colonnes = Math.Max(2, Math.Min(Screen.PrimaryScreen.WorkingArea.Width >= 1520 ? 3 : 2, jeux.Count)), rangees = Math.Max(1, (jeux.Count + colonnes - 1) / colonnes);
             Text = "Solarskin VR Mods"; BackColor = Style.Fond; ForeColor = Style.Texte; FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false; StartPosition = FormStartPosition.CenterScreen; DoubleBuffered = true;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch (Exception) { }
             int large = 20 + colonnes * 490, bas = Entete.Haut + 16 + rangees * 350; ClientSize = new Size(large, bas + 296);
@@ -195,7 +195,7 @@ namespace ModsVR
             {
                 TextRenderer.DrawText(e.Graphics, "OpenXR runtime:", n, new Point(0, 0), Style.Second); int l = TextRenderer.MeasureText(e.Graphics, "OpenXR runtime:", n).Width;
                 TextRenderer.DrawText(e.Graphics, runtime == "" ? "none" : runtime, n, new Point(l, 0), runtime == "" ? Style.Alerte : Style.Bon);
-                // Touches communes aux deux mods, avec tous les casques (le bouton menu, lui, change selon le jeu et le runtime).
+                // Touches communes aux mods, avec tous les casques (le bouton menu, lui, change selon le jeu et le runtime).
                 int large = etat.Width / 3;
                 string[] quoi = { "Recenter the view", "VR menu", "Game menu" }, comment = { "Press both sticks briefly, or Home", "Hold both sticks 1 second, or Insert", "Left stick pressed + A" };
                 using (Font p = Style.Police(13, FontStyle.Regular)) for (int i = 0; i < 3; ++i) { TextRenderer.DrawText(e.Graphics, quoi[i], p, new Rectangle(i * large, 36, large - 8, 18), Style.Second, TextFormatFlags.Left | TextFormatFlags.EndEllipsis); TextRenderer.DrawText(e.Graphics, comment[i], n, new Rectangle(i * large, 53, large - 8, 22), Style.Texte, TextFormatFlags.Left | TextFormatFlags.EndEllipsis); }

@@ -269,12 +269,18 @@ namespace ModsVR
                 if (origine.TryGetValue(cle, out o) && o == v) continue;
                 l[i] = m.Groups[1].Value + "=" + v;
             }
+            // Reglages ajoutes par le mod lui-meme (case User des couleurs...) : absents des deux modeles, ils suivent le joueur.
+            var ajouts = origine.Count == 0 ? new List<string>() : siens.Keys.Where(k => !origine.ContainsKey(k) && !Lire(nouveau).ContainsKey(k)).ToList();
             File.WriteAllText(nouveau, string.Join("\r\n", l) + "\r\n", Outils.Octets);
+            foreach (string k in ajouts) { int c = k.IndexOf('|'); if (c > 0) Poser(nouveau, k.Substring(0, c), k.Substring(c + 1), siens[k]); }
         }
         public static void Ecrire(string fichier, string section, string cle, string valeur)
         {
+            Poser(fichier, section, cle, Outils.Octets.GetString(System.Text.Encoding.Default.GetBytes(valeur)));      // Windows lit un .ini dans la page de code du PC
+        }
+        static void Poser(string fichier, string section, string cle, string octets)
+        {
             var l = File.Exists(fichier) ? File.ReadAllLines(fichier, Outils.Octets).ToList() : new List<string>(); string s = ""; int fin = -1;
-            string octets = Outils.Octets.GetString(System.Text.Encoding.Default.GetBytes(valeur));      // Windows lit un .ini dans la page de code du PC
             for (int i = 0; i < l.Count; ++i)
             {
                 Match m = Section.Match(l[i]); if (m.Success) { s = m.Groups[1].Value; if (s.Equals(section, StringComparison.OrdinalIgnoreCase)) fin = i + 1; continue; }

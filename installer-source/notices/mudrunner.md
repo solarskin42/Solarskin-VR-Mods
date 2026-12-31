@@ -22,7 +22,7 @@ Gamepad (or the controllers' sticks): D-pad or left stick to choose and change, 
 - **VIEW**: recenter, Full VR or Cinema Mode, camera height and forward offset (separate for the cabin and outside).
 - **COMFORT**: cabin smoothing, vignette, left-handed (sticks, triggers, grips and A-X, B-Y exchanged).
 - **MOTION**: VR controllers on / off, and what each button does.
-- **GRAPHICS**: anti-aliasing (TAA), sharpening, tone, Sky Glow, Half Rate (one game image for two headset images: Off, On = only when the PC cannot keep up, Forced = always).
+- **GRAPHICS**: anti-aliasing (TAA), sharpening, shadows, tone (Game, Vivid, Realistic, Cinema, Sepia, and User, which keeps your own values), Sky Glow, Half Rate (one game image for two headset images: Off, On = only when the PC cannot keep up, Forced = always).
 
 ## VR controllers
 They act as an Xbox gamepad, rumble included: sticks, triggers and A B X Y are the same, grips = LB / RB,

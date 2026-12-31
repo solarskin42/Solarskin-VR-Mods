@@ -1,0 +1,73 @@
+{
+  "id": "sonic",
+  "nom": "Sonic & All-Stars Racing Transformed",
+  "titre": "Sonic Racing",
+  "titre2": "VR",
+  "accent": [
+    34,
+    58,
+    216
+  ],
+  "clair": [
+    92,
+    132,
+    255
+  ],
+  "exe": "ASN_App_PcDx9_Final.exe",
+  "steam": "212480",
+  "ubisoft": false,
+  "epic": false,
+  "exeConnus": [
+    "3c847cdda566ff6affb47c3b0b366b4b2184846c264dc89847769db64335eec3"
+  ],
+  "signatures": false,
+  "reglages": "SonicVR.ini",
+  "lanceur": "Jouer-VR.ps1",
+  "codeDeSortie": true,
+  "cheminDuJeu": {
+    "fichier": "jeu.txt"
+  },
+  "poses": [
+    {
+      "nom": "d3d9.dll",
+      "marque": "SonicVR passerelle",
+      "bloque": true
+    }
+  ],
+  "voisins": [
+    "dxgi.dll",
+    "dinput8.dll"
+  ],
+  "fichiersDuJoueur": [
+    "%LOCALAPPDATA%\\SonicVR\\lancement.ini"
+  ],
+  "journaux": [
+    "SonicVR-casque.log",
+    "SonicVR-jeu.log",
+    "SonicVR-casque-precedent.log",
+    "SonicVR-jeu-precedent.log",
+    "SonicVR.ini"
+  ],
+  "fabrication": {
+    "publier": true,
+    "source": "SonicVR-Mod\\SonicVR-jeu",
+    "modeleReglages": "SonicVR-Mod\\SonicVR\\SonicVR.ini",
+    "version": "SonicVR-Mod\\SonicVR\\LISEZMOI.md",
+    "ajouts": [
+      "Installateur_VR\\notices\\sonic.md=>README.md",
+      "SonicVR-Mod\\SonicVR\\Jouer-VR.ps1=>Jouer-VR.ps1",
+      "SonicVR-Mod\\SonicVR\\LICENSE=>LICENSE",
+      "SonicVR-Mod\\SonicVR\\THIRD_PARTY.md=>THIRD_PARTY.md",
+      "SonicVR-Mod\\SonicVR\\vendor\\smaa\\LICENSE.txt=>licenses\\SMAA.txt",
+      "SteepVR-Mod\\MonModVR\\licenses\\OpenXR-SDK.txt=>licenses\\OpenXR-SDK.txt",
+      "SteepVR-Mod\\MonModVR\\licenses\\OpenXR-SDK-COPYING.adoc=>licenses\\OpenXR-SDK-COPYING.adoc",
+      "SteepVR-Mod\\MonModVR\\licenses\\MinHook.txt=>licenses\\MinHook.txt",
+      "Installateur_VR\\notices\\AMD-FidelityFX-CAS.txt=>licenses\\AMD-FidelityFX-CAS.txt"
+    ],
+    "fichiers": [
+      "SonicVR.exe",
+      "d3d9.dll"
+    ],
+    "dossiers": []
+  }
+}
