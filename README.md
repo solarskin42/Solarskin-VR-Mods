@@ -35,6 +35,9 @@ Updates: the program checks this page when it starts, and checks the mod before 
 - Free software (LGPL 2.1), except the NVIDIA and AMD libraries that come with Steep VR. Source code: the program in [installer-source](https://github.com/solarskin42/Solarskin-VR-Mods/tree/HEAD/installer-source), each mod as a zip next to its version in [downloads](https://github.com/solarskin42/Solarskin-VR-Mods/tree/HEAD/downloads).
 - To play, only download `Solarskin_VR.exe`. The green **Code** button also downloads every old version (about 300 MB).
 
+## Reuse
+The code is free under LGPL 2.1: you may change it and share your version, with its source code. Please use another name and logo: "Solarskin VR Mods" and its logo are reserved for the official versions. A message before publishing, and a link to this page, are appreciated.
+
 ## Support my work
 The mods are free. If you enjoy them, you can support my work on [Ko-fi](https://ko-fi.com/solarskin42).
 
