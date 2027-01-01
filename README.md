@@ -4,7 +4,7 @@ Free VR mods for PC games, with one small program to install, update, launch and
 
 | Game | Mod | Status |
 |---|---|---|
-| **MudRunner** (Epic Games; Steam not tested yet) | *MudRunner True VR*: true 3D stereo, 6DOF head tracking, VR controllers | Test version |
+| **MudRunner** (Steam, Epic Games) | *MudRunner True VR*: true 3D stereo, 6DOF head tracking, VR controllers | Test version |
 | **Sonic & All-Stars Racing Transformed** (Steam) | *Sonic Racing VR*: true 3D stereo, 6DOF, first person, steering with your hands. **Single-player only** | Test version |
 | **Steep** (Steam, Ubisoft Connect) | *Steep VR*: true 3D stereo, 6DOF, motion controls | Test version |
 
