@@ -8,6 +8,13 @@ Free VR mods for PC games, with one small program to install, update, launch and
 | **Sonic & All-Stars Racing Transformed** (Steam) | *Sonic Racing VR*: true 3D stereo, 6DOF, first person, steering with your hands. **Single-player only** | Test version |
 | **Steep** (Steam, Ubisoft Connect) | *Steep VR*: true 3D stereo, 6DOF, motion controls | Test version |
 
+### Kaspersky alert on the launcher
+Kaspersky currently detects `Solarskin_VR.exe` 1.03 and 1.04 as "Trojan-Dropper.MSIL.Agent". We believe this is a false positive and reported it to Kaspersky on January 1, 2027. Their answer is pending.
+
+Please don't disable your antivirus or restore the file: wait for their answer, which will be posted here.
+
+Official 1.04 SHA-256: `c40b29bcf944be9c8b127c311bf1670e92cd77d4e78f04bedbd8ab74b93cad8c`
+
 ## Install
 1. Download `Solarskin_VR.exe` ([direct link](https://github.com/solarskin42/Solarskin-VR-Mods/raw/HEAD/downloads/installer-1.04/Solarskin_VR.exe)) and put it in a folder of your own, for example Documents.
 2. Start it. It finds your games.
